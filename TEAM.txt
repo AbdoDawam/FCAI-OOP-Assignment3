@@ -1,24 +1,17 @@
-// File with team details and who did which part of the code
 SECTION:       S05
 
-ZIP_FILE:      CS213_A2_Part2_S05_ID1_ID2_ID3_ID4.zip
+ZIP_FILE:      A3_S05_Part1_Esraa_20250346_20250554_20250560_20250606.zip
 
-ID1:           20250001
-NAME1:         Full Name
-FILES1:        Memory.h, Memory.cpp
+ID1:           20250346
+NAME1:         Abdelrahman Ahmed Elsayed
 
-ID2:           20250002
-NAME2:         Full Name
-FILES2:        CPU.h, CPU.cpp
+ID2:           20250554
+NAME2:         Mohamed Hossam Abdel Samad
 
-ID3:           20250003
-NAME3:         Full Name
-FILES3:        Machine.h, Machine.cpp
+ID3:           20250560
+NAME3:         Mohamed Ramy Mohamed
 
-ID4:           20250004
-NAME4:         Full Name
-FILES4:        A2-S05-IDs.cpp
+ID4:           20250606
+NAME4:         Mahmoud Ehab Ali
 
 GITHUB:        https://github.com/...
-VIDEO_DESIGN:  https://youtube.com/...
-VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)
