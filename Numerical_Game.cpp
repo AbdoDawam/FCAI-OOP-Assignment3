@@ -2,6 +2,7 @@
 #include <iomanip>
 #include <iostream>
 #include <limits>
+using namespace std;
 
 // ==================== NumericalBoard ====================
 
@@ -14,11 +15,10 @@ bool NumericalBoard::update_board(const bgf::Move<int>& move) {
     int y = move.get_y();
     int num = move.get_symbol();
 
-    if (!in_bounds(x, y) || board[x][y] != BLANK) return false; // out of bounds / occupied
-    if (num < 1 || num > 9) return false;                       // not a valid number
-    if (used[num]) return false;                                // number already used
+    if (!in_bounds(x, y) || board[x][y] != BLANK) return false;
+    if (num < 1 || num > 9) return false;
+    if (used[num]) return false;
 
-    // Player 1 plays when n_moves is even -> odd numbers; Player 2 -> even numbers
     bool odd_turn = (n_moves % 2 == 0);
     if ((num % 2 == 1) != odd_turn) return false;
 
@@ -31,7 +31,6 @@ bool NumericalBoard::update_board(const bgf::Move<int>& move) {
 bool NumericalBoard::is_win(const bgf::Player<int>&) const {
     auto line15 = [this](int a, int b, int c, int d, int e, int f) {
         int p = board[a][b], q = board[c][d], r = board[e][f];
-        // all three cells must be filled (blank = 0 must not take part in a sum)
         return p != BLANK && q != BLANK && r != BLANK && p + q + r == 15;
     };
 
@@ -45,8 +44,8 @@ bool NumericalBoard::is_draw(const bgf::Player<int>& player) const {
     return n_moves == 9 && !is_win(player);
 }
 
-std::vector<bgf::Move<int>> NumericalBoard::get_valid_moves(int symbol) const {
-    std::vector<bgf::Move<int>> moves;
+vector<bgf::Move<int>> NumericalBoard::get_valid_moves(int symbol) const {
+    vector<bgf::Move<int>> moves;
     int parity = symbol % 2;
 
     for (int num = 1; num <= 9; ++num) {
@@ -66,43 +65,42 @@ NumericalConsoleUI::NumericalConsoleUI()
     : bgf::ConsoleUI<int>(3) {
 }
 
-void NumericalConsoleUI::display_board_matrix(const std::vector<std::vector<int>>& matrix) const {
+void NumericalConsoleUI::display_board_matrix(const vector<vector<int>>& matrix) const {
     if (matrix.empty() || matrix[0].empty()) return;
 
     int rows = static_cast<int>(matrix.size());
     int cols = static_cast<int>(matrix[0].size());
 
-    std::cout << "\n    ";
+    cout << "\n    ";
     for (int j = 0; j < cols; ++j)
-        std::cout << std::setw(cell_width + 1) << j;
-    std::cout << "\n   " << std::string((cell_width + 2) * cols, '-') << "\n";
+        cout << setw(cell_width + 1) << j;
+    cout << "\n   " << string((cell_width + 2) * cols, '-') << "\n";
 
     for (int i = 0; i < rows; ++i) {
-        std::cout << std::setw(2) << i << " |";
+        cout << setw(2) << i << " |";
         for (int j = 0; j < cols; ++j) {
-            if (matrix[i][j] == 0) std::cout << std::setw(cell_width) << '.' << " |";
-            else std::cout << std::setw(cell_width) << matrix[i][j] << " |";
+            if (matrix[i][j] == 0) cout << setw(cell_width) << '.' << " |";
+            else cout << setw(cell_width) << matrix[i][j] << " |";
         }
-        std::cout << "\n   " << std::string((cell_width + 2) * cols, '-') << "\n";
+        cout << "\n   " << string((cell_width + 2) * cols, '-') << "\n";
     }
-    std::cout << std::endl;
+    cout << endl;
 }
 
-std::array<std::shared_ptr<bgf::Player<int>>, 2> NumericalConsoleUI::setup_players() {
-    auto create_player = [this](const std::string& label, int symbol) -> std::shared_ptr<bgf::Player<int>> {
-        std::string name = prompt_player_name(label);
+array<shared_ptr<bgf::Player<int>>, 2> NumericalConsoleUI::setup_players() {
+    auto create_player = [this](const string& label, int symbol) -> shared_ptr<bgf::Player<int>> {
+        string name = prompt_player_name(label);
         bgf::PlayerType type = prompt_player_type(label);
 
         if (type == bgf::PlayerType::AI) {
-            // No smart AI for this game: fall back to a random computer player
-            std::cout << "Smart AI is not available in this game. Using Random Computer instead.\n";
+            cout << "Smart AI is not available in this game. Using Random Computer instead.\n";
             type = bgf::PlayerType::RANDOM;
         }
 
         if (type == bgf::PlayerType::RANDOM)
-            return std::make_shared<bgf::RandomPlayer<int>>(name, symbol);
+            return make_shared<bgf::RandomPlayer<int>>(name, symbol);
 
-        return std::make_shared<bgf::Player<int>>(name, symbol, bgf::PlayerType::HUMAN);
+        return make_shared<bgf::Player<int>>(name, symbol, bgf::PlayerType::HUMAN);
     };
 
     return {
@@ -111,17 +109,17 @@ std::array<std::shared_ptr<bgf::Player<int>>, 2> NumericalConsoleUI::setup_playe
     };
 }
 
-std::optional<bgf::Move<int>> NumericalConsoleUI::get_human_move(const bgf::Player<int>& player) {
+optional<bgf::Move<int>> NumericalConsoleUI::get_human_move(const bgf::Player<int>& player) {
     int x, y, num;
     bool odd = (player.get_symbol() % 2 == 1);
 
-    std::cout << "\n" << player.get_name() << " (" << (odd ? "odd" : "even")
+    cout << "\n" << player.get_name() << " (" << (odd ? "odd" : "even")
         << " numbers), enter x y number: ";
 
-    while (!(std::cin >> x >> y >> num) || x < 0 || x > 2 || y < 0 || y > 2 || num < 1 || num > 9) {
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "Invalid input. Enter x (0-2), y (0-2), number (1-9): ";
+    while (!(cin >> x >> y >> num) || x < 0 || x > 2 || y < 0 || y > 2 || num < 1 || num > 9) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Enter x (0-2), y (0-2), number (1-9): ";
     }
 
     return bgf::Move<int>(x, y, num);
