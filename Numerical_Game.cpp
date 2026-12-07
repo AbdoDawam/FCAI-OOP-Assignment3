@@ -92,9 +92,9 @@ array<shared_ptr<bgf::Player<int>>, 2> NumericalConsoleUI::setup_players() {
         string name = prompt_player_name(label);
         bgf::PlayerType type = prompt_player_type(label);
 
-        if (type == bgf::PlayerType::AI) {
-            cout << "Smart AI is not available in this game. Using Random Computer instead.\n";
-            type = bgf::PlayerType::RANDOM;
+        while (type == bgf::PlayerType::AI) {
+            cout << "Smart AI is unavailable. Please choose another option.\n";
+            type = prompt_player_type(label);
         }
 
         if (type == bgf::PlayerType::RANDOM)
@@ -114,12 +114,18 @@ optional<bgf::Move<int>> NumericalConsoleUI::get_human_move(const bgf::Player<in
     bool odd = (player.get_symbol() % 2 == 1);
 
     cout << "\n" << player.get_name() << " (" << (odd ? "odd" : "even")
-        << " numbers), enter x y number: ";
-
-    while (!(cin >> x >> y >> num) || x < 0 || x > 2 || y < 0 || y > 2 || num < 1 || num > 9) {
+        << "), enter x and y (0 to 2): ";
+    while (!(cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2) {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid input. Enter x (0-2), y (0-2), number (1-9): ";
+        cout << "Invalid input. Enter x and y (0 to 2): ";
+    }
+
+    cout << "Enter the number you want to place (" << (odd ? "odd: 1, 3, 5, 7, 9" : "even: 2, 4, 6, 8") << "): ";
+    while (!(cin >> num) || num < 1 || num > 9) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Enter a number from 1 to 9: ";
     }
 
     return bgf::Move<int>(x, y, num);
