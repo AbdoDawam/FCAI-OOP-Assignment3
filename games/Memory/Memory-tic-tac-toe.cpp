@@ -5,13 +5,13 @@
 
 using namespace std;
 
-// ==================== XOBoard ====================
+// ==================== MemoryBoard ====================
 
-XOBoard::XOBoard()
+MemoryBoard::MemoryBoard()
     : bgf::Board<char>(3, 3, BLANK) {
 }
 
-bool XOBoard::update_board(const bgf::Move<char>& move) {
+bool MemoryBoard::update_board(const bgf::Move<char>& move) {
     int x = move.get_x();
     int y = move.get_y();
     char sym = move.get_symbol();
@@ -35,7 +35,7 @@ bool XOBoard::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
-bool XOBoard::undo_move(const bgf::Move<char>& move) {
+bool MemoryBoard::undo_move(const bgf::Move<char>& move) {
     int x = move.get_x();
     int y = move.get_y();
 
@@ -49,7 +49,7 @@ bool XOBoard::undo_move(const bgf::Move<char>& move) {
     return true;
 }
 
-bool XOBoard::is_win(const bgf::Player<char>& player) const {
+bool MemoryBoard::is_win(const bgf::Player<char>& player) const {
     char s = player.get_symbol();
 
     for (int i = 0; i < 3; ++i) {
@@ -63,15 +63,15 @@ bool XOBoard::is_win(const bgf::Player<char>& player) const {
         (board[0][2] == s && board[1][1] == s && board[2][0] == s);
 }
 
-bool XOBoard::is_draw(const bgf::Player<char>& player) const {
+bool MemoryBoard::is_draw(const bgf::Player<char>& player) const {
     return n_moves == 9 && !is_win(player);
 }
 
-unique_ptr<bgf::Board<char>> XOBoard::clone() const {
-    return make_unique<XOBoard>(*this);
+unique_ptr<bgf::Board<char>> MemoryBoard::clone() const {
+    return make_unique<MemoryBoard>(*this);
 }
 
-vector<bgf::Move<char>> XOBoard::get_valid_moves(char symbol) const {
+vector<bgf::Move<char>> MemoryBoard::get_valid_moves(char symbol) const {
     vector<bgf::Move<char>> moves;
     moves.reserve(9 - n_moves);
 
@@ -84,7 +84,7 @@ vector<bgf::Move<char>> XOBoard::get_valid_moves(char symbol) const {
     }
     return moves;
 }
-vector<vector<char>> XOBoard::get_display_matrix() const {
+vector<vector<char>> MemoryBoard::get_display_matrix() const {
     if (revealed) return board;
     auto shown = board;
     for (auto& row : shown)
@@ -92,13 +92,13 @@ vector<vector<char>> XOBoard::get_display_matrix() const {
             if (c != BLANK) c = '#';
     return shown;
 }
-// ==================== XOConsoleUI ====================
+// ==================== MemoryConsoleUI ====================
 
-XOConsoleUI::XOConsoleUI()
+MemoryConsoleUI::MemoryConsoleUI()
     : bgf::ConsoleUI<char>(3) {
 }
 
-array<shared_ptr<bgf::Player<char>>, 2> XOConsoleUI::setup_players() {
+array<shared_ptr<bgf::Player<char>>, 2> MemoryConsoleUI::setup_players() {
     auto create_player = [this](const string& label, char symbol) -> shared_ptr<bgf::Player<char>> {
         string name = prompt_player_name(label);
         bgf::PlayerType type = prompt_player_type(label);
@@ -122,7 +122,7 @@ array<shared_ptr<bgf::Player<char>>, 2> XOConsoleUI::setup_players() {
     };
 }
 
-optional<bgf::Move<char>> XOConsoleUI::get_human_move(const bgf::Player<char>& player) {
+optional<bgf::Move<char>> MemoryConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int x, y;
     cout << "\n" << player.get_name() << " (" << player.get_symbol()
         << "), enter x and y (0 to 2): ";

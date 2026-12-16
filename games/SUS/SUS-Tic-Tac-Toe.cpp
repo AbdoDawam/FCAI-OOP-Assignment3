@@ -1,4 +1,4 @@
-#include "SUS.h"
+#include "SUS-Tic-Tac-Toe.h"
 #include <algorithm>
 #include <iostream>
 #include <limits>
