@@ -5,7 +5,7 @@
 
 // Unchanged framework and game files
 #include "BoardGame_Framework.h"
-#include "XO_Game.h"
+#include "../games/XO/XO_Game.h"
 
 // UI Handles
 HWND g_cells[3][3];
