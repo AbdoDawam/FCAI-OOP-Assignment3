@@ -3,8 +3,6 @@
 #include <iostream>
 #include <limits>
 
-// ==================== FourByFourBoard ====================
-
 FourByFourBoard::FourByFourBoard()
     : bgf::Board<char>(4, 4, BLANK) {
     const char top[4] = { 'O', 'X', 'O', 'X' };
@@ -26,9 +24,9 @@ bool FourByFourBoard::update_board(const bgf::Move<char>& move) {
 
     if (sym != 'X' && sym != 'O') return false;
     if (!in_bounds(x, y) || !in_bounds(fx, fy)) return false;
-    if (board[fx][fy] != sym) return false;                      // must move your OWN piece
-    if (board[x][y] != BLANK) return false;                      // destination must be empty
-    if (std::abs(x - fx) + std::abs(y - fy) != 1) return false;  // adjacent, no diagonal / jump
+    if (board[fx][fy] != sym) return false;
+    if (board[x][y] != BLANK) return false;
+    if (std::abs(x - fx) + std::abs(y - fy) != 1) return false;
 
     board[x][y] = sym;
     board[fx][fy] = BLANK;
@@ -61,7 +59,6 @@ bool FourByFourBoard::is_win(const bgf::Player<char>& player) const {
 bool FourByFourBoard::is_draw(const bgf::Player<char>& player) const {
     if (is_win(player)) return false;
     if (n_moves >= MAX_MOVES) return true;
-    // the next player (opponent) is blocked and cannot move -> draw
     return get_valid_moves(other(player.get_symbol())).empty();
 }
 
@@ -84,8 +81,6 @@ std::vector<bgf::Move<char>> FourByFourBoard::get_valid_moves(char symbol) const
     }
     return moves;
 }
-
-// ==================== FourByFourConsoleUI ====================
 
 FourByFourConsoleUI::FourByFourConsoleUI()
     : bgf::ConsoleUI<char>(3) {

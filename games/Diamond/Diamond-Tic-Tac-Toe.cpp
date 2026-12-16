@@ -7,8 +7,6 @@
 
 using namespace std;
 
-// ==================== DiamondBoard ====================
-
 DiamondBoard::DiamondBoard()
     : bgf::Board<char>(N, N, BLANK) {
 }
@@ -32,11 +30,9 @@ bool DiamondBoard::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
-
 bool DiamondBoard::is_win(const bgf::Player<char>& player) const {
     char s = player.get_symbol();
 
-    // horizontal, vertical, diagonal, anti-diagonal
     const int direction_row[4] = { 0, 1, 1,  1 };
     const int direction_column[4] = { 1, 0, 1, -1 };
 
@@ -59,7 +55,6 @@ bool DiamondBoard::is_win(const bgf::Player<char>& player) const {
         }
     }
 
-    // a line of 3 and a line of 4 in DIFFERENT directions
     for (int i = 0; i < 4; ++i)
         for (int j = 0; j < 4; ++j)
             if (i != j && has3[i] && has4[j]) return true;
@@ -83,8 +78,6 @@ vector<bgf::Move<char>> DiamondBoard::get_valid_moves(char symbol) const {
     }
     return moves;
 }
-
-// ==================== DiamondConsoleUI ====================
 
 DiamondConsoleUI::DiamondConsoleUI()
     : bgf::ConsoleUI<char>(3) {

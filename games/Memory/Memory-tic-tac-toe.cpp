@@ -5,8 +5,6 @@
 
 using namespace std;
 
-// ==================== MemoryBoard ====================
-
 MemoryBoard::MemoryBoard()
     : bgf::Board<char>(3, 3, BLANK) {
 }
@@ -92,7 +90,6 @@ vector<vector<char>> MemoryBoard::get_display_matrix() const {
             if (c != BLANK) c = '#';
     return shown;
 }
-// ==================== MemoryConsoleUI ====================
 
 MemoryConsoleUI::MemoryConsoleUI()
     : bgf::ConsoleUI<char>(3) {

@@ -2,8 +2,6 @@
 #include <iostream>
 #include <limits>
 
-// ==================== PyramidBoard ====================
-
 PyramidBoard::PyramidBoard()
     : bgf::Board<char>(3, 5, FORBIDDEN) {
     board[0][2] = BLANK;
@@ -17,7 +15,6 @@ bool PyramidBoard::update_board(const bgf::Move<char>& move) {
     char sym = move.get_symbol();
 
     if (sym != 'X' && sym != 'O') return false;
-    // FORBIDDEN cells are != BLANK, so they are rejected here too
     if (!in_bounds(x, y) || board[x][y] != BLANK) return false;
 
     board[x][y] = sym;
@@ -30,7 +27,6 @@ bool PyramidBoard::is_win(const bgf::Player<char>& player) const {
     const int dx[4] = { 0, 1, 1, 1 };
     const int dy[4] = { 1, 0, 1, -1 };
 
-    // Forbidden cells never equal 'X'/'O', so only lines fully inside the pyramid can match
     for (int i = 0; i < rows; ++i) {
         for (int j = 0; j < columns; ++j) {
             if (board[i][j] != s) continue;
@@ -61,8 +57,6 @@ std::vector<bgf::Move<char>> PyramidBoard::get_valid_moves(char symbol) const {
     }
     return moves;
 }
-
-// ==================== PyramidConsoleUI ====================
 
 PyramidConsoleUI::PyramidConsoleUI()
     : bgf::ConsoleUI<char>(3) {

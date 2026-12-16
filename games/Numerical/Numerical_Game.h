@@ -27,7 +27,6 @@ class NumericalConsoleUI : public bgf::ConsoleUI<int> {
 public:
     NumericalConsoleUI();
 
-    // Shows blank cells as '.' instead of 0
     void display_board_matrix(const vector<vector<int>>& matrix) const override;
 
     array<shared_ptr<bgf::Player<int>>, 2> setup_players() override;

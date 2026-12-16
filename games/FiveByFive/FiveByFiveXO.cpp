@@ -4,8 +4,6 @@
 #include <iostream>
 using namespace std;
 
-// ==================== FiveByFiveBoard ==================== //
-
 FiveByFiveBoard::FiveByFiveBoard()
     : bgf::Board<char>(5, 5, BLANK)
 {
@@ -31,7 +29,6 @@ int FiveByFiveBoard::count_sequences(char sym) const
 {
     int count = 0;
 
-    // Horizontal 3-in-a-row
     for (int r = 0; r < 5; ++r)
     {
         for (int c = 0; c < 3; ++c)
@@ -43,7 +40,6 @@ int FiveByFiveBoard::count_sequences(char sym) const
         }
     }
 
-    // Vertical 3-in-a-row
     for (int c = 0; c < 5; ++c)
     {
         for (int r = 0; r < 3; ++r)
@@ -55,7 +51,6 @@ int FiveByFiveBoard::count_sequences(char sym) const
         }
     }
 
-    // Main diagonal (\) 3-in-a-row
     for (int r = 0; r < 3; ++r)
     {
         for (int c = 0; c < 3; ++c)
@@ -67,7 +62,6 @@ int FiveByFiveBoard::count_sequences(char sym) const
         }
     }
 
-    // Anti-diagonal (/) 3-in-a-row
     for (int r = 0; r < 3; ++r)
     {
         for (int c = 0; c < 3; ++c)
@@ -81,8 +75,6 @@ int FiveByFiveBoard::count_sequences(char sym) const
 
     return count;
 }
-
-//=====================================//
 
 bool FiveByFiveBoard::is_win(const bgf::Player<char> &player) const
 {
@@ -117,7 +109,6 @@ bool FiveByFiveBoard::is_draw(const bgf::Player<char> &player) const
     return count_sequences(me) == count_sequences(opp);
 }
 
-// For RandomPlayer
 vector<bgf::Move<char>> FiveByFiveBoard::get_valid_moves(char symbol) const
 {
     vector<bgf::Move<char>> moves;
@@ -139,8 +130,6 @@ vector<bgf::Move<char>> FiveByFiveBoard::get_valid_moves(char symbol) const
     }
     return moves;
 }
-
-// ==================== FiveByFiveConsoleUI ==================== //
 
 FiveByFiveConsoleUI::FiveByFiveConsoleUI()
     : bgf::ConsoleUI<char>(3)

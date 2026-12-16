@@ -7,18 +7,6 @@
 #include <string>
 #include <vector>
 
-/**
- * Pyramid Tic-Tac-Toe
- *  - Represented as a 3x5 board, only 9 cells belong to the pyramid:
- *        row 0:      . . A . .        (col 2)
- *        row 1:      . B C D .        (cols 1..3)
- *        row 2:      E F G H I        (cols 0..4)
- *  - Cells outside the pyramid hold FORBIDDEN ('#') so update_board rejects them
- *    (they are neither BLANK nor playable) and get_valid_moves never returns them.
- *  - Win: 3 equal symbols in a line fully inside the pyramid
- *    (BCD, EFG, FGH, GHI, ACG, ADI, ABE).
- *  - Draw: all 9 cells filled with no winner.
- */
 class PyramidBoard : public bgf::Board<char> {
 public:
     static constexpr char BLANK = ' ';
@@ -37,7 +25,6 @@ class PyramidConsoleUI : public bgf::ConsoleUI<char> {
 public:
     PyramidConsoleUI();
 
-    // Draws the board in a pyramid shape (cells outside the pyramid are not drawn)
     void display_board_matrix(const std::vector<std::vector<char>>& matrix) const override;
 
     std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;

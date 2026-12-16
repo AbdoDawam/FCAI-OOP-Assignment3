@@ -37,8 +37,8 @@ A collection of 12 Tic-Tac-Toe variants built on top of `framework/BoardGame_Fra
 | 1 | Classic X-O | 3x3 | Player vs Player, Computer, **Smart AI** |
 | 2 | Misere Tic-Tac-Toe | 3x3 | Player vs Player, Computer |
 | 3 | Diamond Tic-Tac-Toe | 7x7 diamond | Player vs Player, Computer |
-| 4 | SUS | 3x3 | Player vs Player, Computer, **Smart AI** |
-| 5 | Four in a Row | 6x7 (X / O) | Player vs Player, Computer, **Smart AI** |
+| 4 | SUS | 3x3 | Player vs Player, Computer |
+| 5 | Four in a Row | 6x7 (X / O) | Player vs Player, Computer |
 | 6 | 4x4 Tic-Tac-Toe | 4x4 | Player vs Player, Computer |
 | 7 | 5x5 Tic-Tac-Toe | 5x5 | Player vs Player, Computer |
 | 8 | Infinity Tic-Tac-Toe | 3x3 | Player vs Player, Computer |
@@ -91,7 +91,7 @@ g++ -std=c++17 -O2 -mwindows -o BoardGamesGUI.exe @src -lgdi32
 2. In the pop-up modal, choose the mode:
    - **Player vs Player**
    - **Player vs Computer** (random moves)
-   - **Player vs Smart AI** (shown automatically for games that have a Smart AI: Classic X-O, SUS, and Four in a Row)
+   - **Player vs Smart AI** (shown automatically for games that have a Smart AI: Classic X-O)
 3. Play directly on the board. Use **Restart** to replay or **< Menu** to return to the game selection screen.
 
 ---

@@ -3,8 +3,6 @@
 #include <iostream>
 using namespace std;
 
-// ==================== InfinityXOBoard ====================
-
 InfinityXOBoard::InfinityXOBoard()
     : bgf::Board<char>(3, 3, BLANK)
 {
@@ -72,8 +70,6 @@ vector<bgf::Move<char>> InfinityXOBoard::get_valid_moves(char symbol) const
     }
     return moves;
 }
-
-// ==================== XOConsoleUI ====================
 
 InfinityXOConsoleUI::InfinityXOConsoleUI()
     : bgf::ConsoleUI<char>(3)

@@ -43,7 +43,6 @@ void play_diamond() {
 void play_sus() {
     auto ui = std::make_shared<SusConsoleUI>();
     auto board = std::make_shared<SusBoard>();
-    ui->attach_board(board.get());
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);

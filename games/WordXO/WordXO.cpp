@@ -5,15 +5,12 @@
 #include <iostream>
 using namespace std;
 
-// ==================== WordXOBoard ====================
-
 WordXOBoard::WordXOBoard(const std::string &dict_file)
     : bgf::Board<char>(3, 3, BLANK)
 {
     load_dictionary(dict_file);
 }
 
-// Load Words File
 void WordXOBoard::load_dictionary(const std::string &filename)
 {
     std::ifstream file(filename);
@@ -42,8 +39,6 @@ bool WordXOBoard::is_valid_word(const std::string &word) const
     return dictionary.find(word) != dictionary.end();
 }
 
-//=====================================//
-
 bool WordXOBoard::update_board(const bgf::Move<char> &move)
 {
     int x = move.get_x();
@@ -59,8 +54,6 @@ bool WordXOBoard::update_board(const bgf::Move<char> &move)
     ++n_moves;
     return true;
 }
-
-//=====================================//
 
 bool WordXOBoard::is_win(const bgf::Player<char> &player) const
 {
@@ -102,8 +95,6 @@ std::vector<bgf::Move<char>> WordXOBoard::get_valid_moves(char symbol) const
     }
     return moves;
 }
-
-// ==================== WordXOConsoleUI ====================
 
 WordXOConsoleUI::WordXOConsoleUI()
     : bgf::ConsoleUI<char>(3)

@@ -104,9 +104,9 @@ protected:
 };
 
 // SUS: Player 1 = 'S', Player 2 = 'U', shows both scores
-class SusGame : public ClassicGame<SusBoard, SusMinimaxPlayer> {
+class SusGame : public ClassicGame<SusBoard> {
 public:
-    explicit SusGame(Opponent o) : ClassicGame<SusBoard, SusMinimaxPlayer>(o, "Player S", 'S', "Player U", 'U', "U") {}
+    explicit SusGame(Opponent o) : ClassicGame<SusBoard>(o, "Player S", 'S', "Player U", 'U', "U") {}
     std::string hint() const override { return "Click an empty cell to place your letter."; }
     std::string extra_info() const override {
         const SusBoard& b = static_cast<const SusBoard&>(engine_->get_board());
@@ -115,10 +115,10 @@ public:
 };
 
 // Four-in-a-row: the player only chooses a column, the board drops the mark
-class FourInARowGame : public ClassicGame<FourInARowBoard, FourInARowMinimaxPlayer> {
+class FourInARowGame : public ClassicGame<FourInARowBoard> {
 public:
     explicit FourInARowGame(Opponent o)
-        : ClassicGame<FourInARowBoard, FourInARowMinimaxPlayer>(o, "Player X", 'X', "Player O", 'O', "O") {}
+        : ClassicGame<FourInARowBoard>(o, "Player X", 'X', "Player O", 'O', "O") {}
     bool column_mode() const override { return true; }
     std::string hint() const override { return "Click a column - your X or O is placed in the lowest free cell."; }
 protected:
@@ -327,12 +327,12 @@ const std::vector<GameInfo>& game_catalog() {
         { "SUS", "3x3  -  score S-U-S lines",
           "Player 1 always places S and Player 2 always places U. Every time you create an "
           "S-U-S line you score a point. When the board is full, the highest score wins.",
-          true, create_sus },
+          false, create_sus },
 
         { "Four in a Row", "6x7  -  connect four",
           "Choose a column and your mark (X or O) is placed in the lowest free cell. "
           "The first player to connect four marks horizontally, vertically or diagonally wins.",
-          true, create_four_row },
+          false, create_four_row },
 
         { "4x4 Tic-Tac-Toe", "4x4  -  slide your pieces",
           "Each player has four pieces. On your turn move one of your pieces one step (up, down, left "

@@ -4,8 +4,6 @@
 #include <limits>
 using namespace std;
 
-// ==================== NumericalBoard ====================
-
 NumericalBoard::NumericalBoard()
     : bgf::Board<int>(3, 3, BLANK) {
 }
@@ -58,8 +56,6 @@ vector<bgf::Move<int>> NumericalBoard::get_valid_moves(int symbol) const {
     }
     return moves;
 }
-
-// ==================== NumericalConsoleUI ====================
 
 NumericalConsoleUI::NumericalConsoleUI()
     : bgf::ConsoleUI<int>(3) {

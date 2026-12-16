@@ -5,8 +5,6 @@
 
 using namespace std;
 
-// ==================== MisereBoard ====================
-
 MisereBoard::MisereBoard()
     : bgf::Board<char>(3, 3, BLANK) {
 }
@@ -78,8 +76,6 @@ vector<bgf::Move<char>> MisereBoard::get_valid_moves(char symbol) const {
     }
     return moves;
 }
-
-// ==================== MisereConsoleUI ====================
 
 MisereConsoleUI::MisereConsoleUI()
     : bgf::ConsoleUI<char>(3) {
